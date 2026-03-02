@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuesta Nutricional Inteligente</title>
+
+<style>
+body{
+    font-family: Arial;
+    background: linear-gradient(to right,#4facfe,#00f2fe);
+    margin:0;
+    padding:0;
+}
+
+.container{
+    background:white;
+    max-width:600px;
+    margin:20px auto;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+}
+
+input, textarea, button{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:16px;
+}
+
+button{
+    background:#00c853;
+    color:white;
+    font-weight:bold;
+    border:none;
+}
+
+button:hover{
+    background:#00b34a;
+}
+
+.resultado{
+    margin-top:15px;
+    padding:10px;
+    background:#f1f8e9;
+    border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Encuesta Nutricional 🍎</h1>
+
+<label>Peso (kg)</label>
+<input type="number" id="peso">
+
+<label>Altura (m)</label>
+<input type="number" id="altura" step="0.01">
+
+<label>¿Qué comiste hoy?</label>
+<textarea id="comida" placeholder="Ejemplo: hamburguesa papas coca tacos arroz pollo banana"></textarea>
+
+<button onclick="calcular()">Calcular</button>
+
+<div class="resultado" id="resultado"></div>
+
+</div>
+
+<script>
+
+const alimentos = {
+
+"hamburguesa":295,
+"hamburguesa doble":450,
+"big mac":550,
+"papas fritas":312,
+"pizza":266,
+"pizza pepperoni":298,
+"hot dog":290,
+"tacos":226,
+"tacos de carne":250,
+"tacos de pollo":220,
+"tacos de atun":200,
+"burrito":290,
+"quesadilla":300,
+"enchiladas":320,
+"chilaquiles":250,
+"tamales":270,
+"pozole":150,
+"menudo":180,
+
+"coca cola":140,
+"pepsi":150,
+"sprite":140,
+"jugo de naranja":110,
+"cerveza":153,
+
+"arroz":130,
+"arroz blanco":129,
+"arroz integral":111,
+"frijoles":347,
+"lentejas":116,
+"pollo":239,
+"pollo asado":190,
+"carne asada":250,
+"carne molida":250,
+"atun":132,
+"huevo":155,
+"salchicha":301,
+"jamon":145,
+
+"banana":89,
+"manzana":52,
+"naranja":47,
+"uva":69,
+"fresa":32,
+"aguacate":160,
+"brocoli":34,
+"zanahoria":41,
+"lechuga":15,
+"tomate":18,
+
+"pan blanco":265,
+"pan integral":247,
+"cereal":379,
+"avena":389,
+"leche":42,
+"yogurt":59,
+"queso":402,
+"mantequilla":717,
+"mayonesa":680,
+"ketchup":112,
+
+"donas":452,
+"pastel":371,
+"galletas":502,
+"helado":207,
+"chocolate":546
+};
+
+function calcular(){
+
+let peso = Number(document.getElementById("peso").value);
+let altura = Number(document.getElementById("altura").value);
+let texto = document.getElementById("comida").value.toLowerCase();
+
+if(!peso || !altura){
+document.getElementById("resultado").innerHTML="⚠️ Ingresa peso y altura.";
+return;
+}
+
+let total=0;
+let encontrados=[];
+
+for(let alimento in alimentos){
+if(texto.includes(alimento)){
+total += alimentos[alimento];
+encontrados.push(alimento);
+}
+}
+
+let imc = peso/(altura*altura);
+
+let mensaje = "<b>Tu IMC:</b> "+imc.toFixed(2)+"<br>";
+
+if(imc<18.5){
+mensaje+="Bajo peso<br>";
+}else if(imc<25){
+mensaje+="Peso normal 👍<br>";
+}else if(imc<30){
+mensaje+="Sobrepeso<br>";
+}else{
+mensaje+="Obesidad<br>";
+}
+
+mensaje+="<br><b>Calorías aproximadas:</b> "+total+" kcal<br>";
+
+if(total>900){
+mensaje+="🔥 Necesitarías aprox 1 hora caminando o 40 min corriendo.<br>";
+}else if(total>500){
+mensaje+="🔥 30-45 min caminata rápida.<br>";
+}else if(total>0){
+mensaje+="👍 Consumo moderado.<br>";
+}else{
+mensaje+="No encontré algunos alimentos.<br>";
+}
+
+mensaje+="<br><b>Opciones más saludables:</b><br>";
+mensaje+="- Pollo a la plancha<br>";
+mensaje+="- Ensalada con aguacate<br>";
+mensaje+="- Avena con fruta<br>";
+mensaje+="- Agua en lugar de refresco<br>";
+
+document.getElementById("resultado").innerHTML=mensaje;
+
+}
+
+</script>
+
+</body>
+</html>
